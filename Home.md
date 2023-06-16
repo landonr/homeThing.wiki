@@ -25,6 +25,7 @@
 * Switches
 * Text Sensors
 
-## HomeThing
-* Menu
+## homeThing
+* homeThing Base
+* homeThing Screens
 * [Media Player Group](https://github.com/landonr/homeThing/wiki/Media-Player-Group)
