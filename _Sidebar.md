@@ -26,3 +26,7 @@
 * Lights
 * Switches
 * Text Sensors
+
+## HomeThing
+* Menu
+* [Media Player Group](https://github.com/landonr/homeThing/wiki/Media-Player-Group)
