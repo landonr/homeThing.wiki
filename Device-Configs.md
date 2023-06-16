@@ -3,7 +3,7 @@ Welcome to the homeThing wiki!
 Types of devices
 * t-embed
 * ttgo
-* ttgo + rotary
+* [ttgo + rotary](https://github.com/landonr/homeThing/wiki/ttgo---rotary)
 * lilygo t4
 * m5stack fire
 * m5stickc
