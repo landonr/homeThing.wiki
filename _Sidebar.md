@@ -1,5 +1,5 @@
-[Home](/home)
-Device Configs
+[Home](/landonr/homeThing/wiki)
+[Device Configs](/landonr/homeThing/device-configs)
 * t-embed
 * ttgo
 * ttgo + rotary
