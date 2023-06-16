@@ -12,7 +12,7 @@ Welcome to the homeThing wiki!
 ## Types of media players
 * [Roku](https://github.com/landonr/homeThing/wiki/Roku)
 * Samsung
-* Sonos
+* [Generic Speaker](https://github.com/landonr/homeThing/wiki/Generic-Media-Player)
 * LG
 * Kodi
 * Yamaha
