@@ -10,13 +10,17 @@ Welcome to the homeThing wiki!
 * [m5stickc + rotary](https://github.com/landonr/homeThing/wiki/m5stickc---rotary)
 
 ## Types of media players
+### Speakers
+* [Generic Speaker](https://github.com/landonr/homeThing/wiki/Generic-Speaker) _(Sonos, Spotify, PC, Mac)_
+### Screens
 * [Roku](https://github.com/landonr/homeThing/wiki/Roku)
 * Samsung
-* [Generic Speaker](https://github.com/landonr/homeThing/wiki/Generic-Speaker)
 * LG
-* Kodi
-* Yamaha
+* [Kodi](https://github.com/landonr/homeThing/wiki/Kodi)
 * Plex
+* Android TV
+### Receivers
+* Yamaha
 
 ## Smart home devices
 * Lights
