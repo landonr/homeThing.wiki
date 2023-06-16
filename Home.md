@@ -1,5 +1,3 @@
-Welcome to the homeThing wiki!
-
 ## [Device Configs](https://github.com/landonr/homeThing/wiki/Device-Configs)
 * t-embed
 * ttgo
@@ -26,3 +24,7 @@ Welcome to the homeThing wiki!
 * Lights
 * Switches
 * Text Sensors
+
+## HomeThing
+* Menu
+* [Media Player Group](https://github.com/landonr/homeThing/wiki/Media-Player-Group)
