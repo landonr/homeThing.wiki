@@ -1,3 +1,4 @@
+```
 esphome:
   name: fireremote
   platform: ESP32
@@ -246,3 +247,4 @@ display:
     lambda: |-
       id(homeThingMenu)->draw_menu_screen();
       return;
+```
