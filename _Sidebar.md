@@ -3,7 +3,7 @@
 ## [Device Configs](https://github.com/landonr/homeThing/wiki/Device-Configs)
 * ### t-embed
 * ### ttgo
-* ### ttgo + rotary
+* ### [ttgo + rotary](https://github.com/landonr/homeThing/wiki/ttgo---rotary)
 * ### lilygo t4
 * ### m5stack fire
 * ### m5stickc
