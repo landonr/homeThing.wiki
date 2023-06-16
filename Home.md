@@ -27,5 +27,5 @@
 
 ## homeThing
 * homeThing Base
-* homeThing Screens
+* [homeThing Screens](https://github.com/landonr/homeThing/wiki/homeThing-Screens)
 * [Media Player Group](https://github.com/landonr/homeThing/wiki/Media-Player-Group)
