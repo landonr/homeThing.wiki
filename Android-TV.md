@@ -34,3 +34,5 @@ media_player:
       - id: youtube_videos
         type: custom
 ```
+
+code https://github.com/landonr/esphome-components/components/homeassistant_media_player/media_player/HomeAssistantTVAndroidMediaPlayer.cpp
