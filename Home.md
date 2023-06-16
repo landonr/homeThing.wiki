@@ -10,7 +10,7 @@ Welcome to the homeThing wiki!
 * [m5stickc + rotary](https://github.com/landonr/homeThing/wiki/m5stickc---rotary)
 
 ## Types of media players
-* Roku
+* [Roku](https://github.com/landonr/homeThing/wiki/Roku)
 * Samsung
 * Sonos
 * LG
