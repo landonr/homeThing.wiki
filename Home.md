@@ -18,7 +18,7 @@ Welcome to the homeThing wiki!
 * LG
 * Plex
 * [Roku](https://github.com/landonr/homeThing/wiki/Roku)
-* Samsung
+* [Samsung TV](https://github.com/landonr/homeThing/wiki/Samsung-TV)
 ### Receivers
 * Yamaha
 
