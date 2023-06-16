@@ -8,3 +8,17 @@ Welcome to the homeThing wiki!
 * [m5stack fire](https://github.com/landonr/homeThing/wiki/m5stack-fire)
 * m5stickc
 * [m5stickc + rotary](https://github.com/landonr/homeThing/wiki/m5stickc---rotary)
+
+## Types of media players
+* Roku
+* Samsung
+* Sonos
+* LG
+* Kodi
+* Yamaha
+* Plex
+
+## Smart home devices
+* Lights
+* Switches
+* Text Sensors
