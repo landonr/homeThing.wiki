@@ -5,9 +5,9 @@ Types of devices
 * ttgo
 * [ttgo + rotary](https://github.com/landonr/homeThing/wiki/ttgo---rotary)
 * lilygo t4
-* m5stack fire
+* (m5stack fire)[https://github.com/landonr/homeThing/wiki/m5stack---fire)
 * m5stickc
-* m5stickc + rotary
+* [m5stickc + rotary](https://github.com/landonr/homeThing/wiki/m5stickc---rotary)
 
 Types of media players
 * Roku
