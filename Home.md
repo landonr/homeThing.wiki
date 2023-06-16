@@ -18,7 +18,7 @@ Welcome to the homeThing wiki!
 * LG
 * [Kodi](https://github.com/landonr/homeThing/wiki/Kodi)
 * Plex
-* Android TV
+* [Android TV](https://github.com/landonr/homeThing/wiki/Android-TV)
 ### Receivers
 * Yamaha
 
