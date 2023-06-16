@@ -1,4 +1,4 @@
-Home
+[Home](/home)
 Device Configs
 * t-embed
 * ttgo
