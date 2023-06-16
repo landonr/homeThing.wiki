@@ -35,4 +35,4 @@ media_player:
         type: custom
 ```
 
-code https://github.com/landonr/esphome-components/components/homeassistant_media_player/media_player/HomeAssistantTVAndroidMediaPlayer.cpp
+code https://github.com/landonr/esphome-components/blob/main/components/homeassistant_media_player/media_player/HomeAssistantTVAndroidMediaPlayer.cpp
