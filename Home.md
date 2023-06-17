@@ -1,7 +1,8 @@
 ## [Device Configs](https://github.com/landonr/homeThing/wiki/Device-Configs)
 * t-embed
-* ttgo
-* [ttgo + rotary](https://github.com/landonr/homeThing/wiki/ttgo---rotary)
+* lilygo tdisplay
+* [lilygo tdisplay + rotary](https://github.com/landonr/homeThing/wiki/ttgo---rotary)
+* [Lilygo TDisplay S3](https://github.com/landonr/homeThing/wiki/Lilygo-TDisplay-S3)
 * lilygo t4
 * [m5stack fire](https://github.com/landonr/homeThing/wiki/m5stack-fire)
 * m5stickc
@@ -25,7 +26,7 @@
 * Switches
 * Text Sensors
 
-## homeThing
+## HomeThing
 * homeThing Base
 * [homeThing Screens](https://github.com/landonr/homeThing/wiki/homeThing-Screens)
 * [Media Player Group](https://github.com/landonr/homeThing/wiki/Media-Player-Group)
