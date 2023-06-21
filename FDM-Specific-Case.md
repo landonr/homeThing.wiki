@@ -1,0 +1,1 @@
+This case is slightly modified for FDM printing. It has fixed angles to reduce supports
