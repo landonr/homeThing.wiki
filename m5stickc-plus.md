@@ -1,37 +1,37 @@
 ```
 esphome:
-  name: m5stickcplus
-  on_boot:
-    priority: 600.0
-    then:
-      - delay: 45s
-      - if:
-          condition:
-            not:
-              - wifi.connected:
-          then:
-            - switch.turn_on: sleep_toggle
+  name: m5stickcexample
+  friendly_name: m5stickcexample
 
 esp32:
   board: m5stick-c
   framework:
     type: arduino
 
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+
+ota:
+  password: "a5f53963c98c0048378ff8048b4214bd"
+
 wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
-  fast_connect: true
-  id: wifi_id
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
   ap:
-    ssid: "${friendly_name} Fallback"
-    password: !secret wifi_fallback_password
+    ssid: "M5Stickcexample Fallback Hotspot"
+    password: "32Fsljli4SLv"
+
+captive_portal:
+
+substitutions:
+  friendly_name: "homeThingM5StickPlus"
 
 external_components:
-  - source:
-      type: git
-      url: https://github.com/esphome/esphome
-      ref: dev
-    components: [adc, i2s_audio, microphone]
   - source:
       type: git
       url: https://gitlab.com/geiseri/esphome_extras.git
@@ -57,18 +57,16 @@ external_components:
       media_player_source_custom
     ]
 
-
 packages:
-  device_base: !include common/device_base.yaml
-  home_media_player: !include homeConfig/media_player.yaml
-  home_text_sensor: !include homeConfig/text_sensor.yaml
-  home_light: !include homeConfig/light.yaml
-  home_switch: !include homeConfig/switch.yaml
-  fonts: !include common/fonts.yaml
-  icon_fonts: !include common/icon_fonts.yaml
-
-substitutions:
-  friendly_name: "homeThingM5StickPlus"
+  remote_package:
+    url: https://github.com/landonr/homeThing
+    ref: main
+    files: [
+      common/device_base.yaml, # defines api, ota, free memory and uptime sensor
+      common/fonts.yaml, # default font
+      common/icon_fonts.yaml # material icons
+    ]
+    refresh: 0s
 
 i2c:
    - id: bus_a
@@ -89,32 +87,6 @@ axp192:
   dcdc1_voltage: 3300mv
   dcdc3_voltage: 1.5V
 
-MiniEncoderC:
-  id: encoder_base
-  i2c_id: bus_b
-  # address: 0x42
-  button:
-    name: "${friendly_name} Rotary Button"
-    id: rotary_button
-    internal: True
-    on_press:
-      then:
-        - lambda: |-
-            id(homeThingMenu)->buttonPressSelect();
-  encoder:
-    name: "${friendly_name} Rotary Encoder"
-    id: rotary
-    internal: True
-    encoder_filter: 3
-    on_clockwise:
-      - lambda: |-
-          id(homeThingMenu)->buttonPressWakeUpDisplay();
-          id(homeThingMenu)->rotaryScrollClockwise(id(rotary).state);
-    on_anticlockwise:
-      - lambda: |-
-          id(homeThingMenu)->buttonPressWakeUpDisplay();
-          id(homeThingMenu)->rotaryScrollCounterClockwise(id(rotary).state);
-
 sensor:
     # AXP192 power management - must be present to initialize TFT power on
   - platform: axp192
@@ -125,11 +97,6 @@ sensor:
 
 # internal LED
 light:
-  - platform: MiniEncoderC
-    name: "${friendly_name} Encoder Light"
-    id: encoder_light
-    i2c_id: bus_b
-    internal: False
   - platform: monochromatic
     output:  builtin_led
     name: Led
@@ -162,13 +129,21 @@ binary_sensor:
       number: GPIO37
       inverted: true
     name: Button A
-    on_press:
+    on_click:
+      min_length: 5ms
+      max_length: 350ms
       then:
         lambda: |-
             id(homeThingMenu)->rotaryScrollClockwise(0);
             auto call = id(led1).turn_on();
             call.set_transition_length(0);
             call.perform();
+    on_multi_click:
+    - timing:
+        - ON for at least 0.5s
+      then:
+      - lambda: |-
+          id(homeThingMenu)->buttonPressUp();
     on_release:
       then:
         - light.turn_off: led1
@@ -179,15 +154,13 @@ binary_sensor:
     name: Button B
     on_press:
       then:
-        # - voice_assistant.start:
-        - lambda: |-
-            id(homeThingMenu)->buttonPressSelect();
-            auto call = id(led1).turn_on();
-            call.set_transition_length(0);
-            call.perform();
+      - lambda: |-
+          id(homeThingMenu)->buttonPressSelect();
+          auto call = id(led1).turn_on();
+          call.set_transition_length(0);
+          call.perform();
     on_release:
       then:
-        # - voice_assistant.stop:
         - light.turn_off: led1
 
 deep_sleep:
@@ -218,15 +191,84 @@ spi:
   clk_pin: GPIO13
   mosi_pin: GPIO15
 
+display:
+  - platform: st7789v
+    model: TTGO_TDisplay_135x240
+    id: my_display
+    cs_pin: GPIO5
+    dc_pin: GPIO23
+    reset_pin: GPIO18
+    rotation: 0
+    update_interval: 3600s
+    lambda: |-
+      id(homeThingMenu)->draw_menu_screen();
+      return;
+
+media_player_source_sonos:
+  id: sonos
+  limit: 50
+
+media_player_source_spotify:
+  id: spotty
+
+media_player_source_custom:
+  - id: fav_playlists
+    name: playlists
+    sources:
+      name: idk
+      media_id: spotify:playlist:2uzbATYxs9V8YQi5lf89WG
+      media_type: playlist
+  - id: youtube_videos
+    name: youtube videos
+    sources:
+      - name: fred again boilerroom
+        media_id: c0-hvjV2A5Y
+        media_type: app
+        app: youtube
+      - name: 100 gecs boilerroom
+        media_id: 8NWHnWbpxmc
+        media_type: app
+        app: youtube
+      - name: young marco dekmantel 2017
+        media_id: 1_vXiL_qD5c
+        media_type: app
+        app: youtube
+      - name: fred again, skrilly, four tet coachella
+        media_id: dFfC92iBxNw
+        media_type: app
+        app: youtube
+
+media_player:
+  - platform: homeassistant_media_player
+    name: Beam
+    entity_id: "media_player.beam"
+    id: media_player_beam
+    type: speaker
+    sources:
+      - id: sonos
+        type: sonos
+      - id: spotty
+        type: spotify
+      - id: fav_playlists
+        type: custom
+    commands:
+      name: "group all"
+      command:
+        - homeassistant.service:
+            service: script.sonos_group_all
+
+homeassistant_media_player:
+  id: media_group_component
+  media_players:
+    - id: media_player_beam
+      type: speaker
+
 homeThing:
   id: homeThingMenu
   settings:
     mode: 3_button
   sleep_switch: sleep_toggle
   backlight: backlight
-  # battery:
-  #   battery_percent: battery_percent
-  #   charging: axp_charger
   media_player_group: media_group_component
   display: my_display
   on_redraw:
@@ -241,30 +283,4 @@ homeThing:
     font_material_small: material_font_small
     font_logo: home_thing_logo
     draw_now_playing_bottom_menu: True
-
-display:
-  - platform: st7789v
-    model: TTGO_TDisplay_135x240
-    id: my_display
-    cs_pin: GPIO5
-    dc_pin: GPIO23
-    reset_pin: GPIO18
-    rotation: 0
-    update_interval: 3600s
-    lambda: |-
-      id(homeThingMenu)->draw_menu_screen();
-      return;
-
-# i2s_audio:
-#   id: bus_i2s
-#   i2s_lrclk_pin: G26
-#   i2s_bclk_pin: G0
-# microphone:
-#   - platform: i2s_audio
-#     i2s_din_pin: GPIO34
-#     i2s_audio_id: bus_i2s
-#     adc_type: external
-#     pdm: true
-#     id: mic
-# voice_assistant:
 ```
