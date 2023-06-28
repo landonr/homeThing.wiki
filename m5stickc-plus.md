@@ -20,13 +20,6 @@ wifi:
   ssid: !secret wifi_ssid
   password: !secret wifi_password
 
-  # Enable fallback hotspot (captive portal) in case wifi connection fails
-  ap:
-    ssid: "M5Stickcexample Fallback Hotspot"
-    password: "32Fsljli4SLv"
-
-captive_portal:
-
 substitutions:
   friendly_name: "homeThingM5StickPlus"
 
@@ -205,7 +198,6 @@ display:
 
 media_player_source_sonos:
   id: sonos
-  limit: 50
 
 media_player_source_spotify:
   id: spotty
@@ -265,7 +257,7 @@ homeassistant_media_player:
 homeThing:
   id: homeThingMenu
   settings:
-    mode: 3_button
+    mode: 2_button
   sleep_switch: sleep_toggle
   backlight: backlight
   media_player_group: media_group_component
