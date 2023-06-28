@@ -15,7 +15,6 @@ logger:
 api:
 
 ota:
-  password: "a5f53963c98c0048378ff8048b4214bd"
 
 wifi:
   ssid: !secret wifi_ssid
