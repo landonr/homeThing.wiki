@@ -209,25 +209,6 @@ media_player_source_custom:
       name: idk
       media_id: spotify:playlist:2uzbATYxs9V8YQi5lf89WG
       media_type: playlist
-  - id: youtube_videos
-    name: youtube videos
-    sources:
-      - name: fred again boilerroom
-        media_id: c0-hvjV2A5Y
-        media_type: app
-        app: youtube
-      - name: 100 gecs boilerroom
-        media_id: 8NWHnWbpxmc
-        media_type: app
-        app: youtube
-      - name: young marco dekmantel 2017
-        media_id: 1_vXiL_qD5c
-        media_type: app
-        app: youtube
-      - name: fred again, skrilly, four tet coachella
-        media_id: dFfC92iBxNw
-        media_type: app
-        app: youtube
 
 media_player:
   - platform: homeassistant_media_player
