@@ -1,12 +1,11 @@
 ## [Device Configs](https://github.com/landonr/homeThing/wiki/Device-Configs)
-* t-embed
-* lilygo tdisplay
+* Lilygo T-Embed
+* [Lilygo TDisplay S3](https://github.com/landonr/homeThing/blob/main/tdisplay-s3.yaml)
+* [Lilygo TDisplay](https://github.com/landonr/homeThing/blob/main/tdisplay-ipod.yaml)
 * [lilygo tdisplay + rotary](https://github.com/landonr/homeThing/wiki/ttgo---rotary)
-* [Lilygo TDisplay S3](https://github.com/landonr/homeThing/wiki/Lilygo-TDisplay-S3)
-* lilygo t4
-* [m5stack fire](https://github.com/landonr/homeThing/wiki/m5stack-fire)
-* m5stickc
-* [m5stickc + rotary](https://github.com/landonr/homeThing/wiki/m5stickc---rotary)
+* [m5stack fire](https://github.com/landonr/homeThing/blob/main/m5stack-fire.yaml)
+* [m5stickc](https://github.com/landonr/homeThing/blob/main/m5stack-stickc.yaml)
+* [m5stickc + rotary](https://github.com/landonr/homeThing/blob/main/m5stack-stickcplus-rotary.yaml)
 
 ## Media Players
 ### Speakers
