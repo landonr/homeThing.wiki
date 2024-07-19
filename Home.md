@@ -1,4 +1,4 @@
-## [Device Configs](https://github.com/landonr/homeThing/wiki/Device-Configs)
+## Device Configs
 * Lilygo T-Embed
 * [Lilygo TDisplay S3](https://github.com/landonr/homeThing/blob/main/tdisplay-s3.yaml)
 * [Lilygo TDisplay](https://github.com/landonr/homeThing/blob/main/tdisplay-ipod.yaml)
